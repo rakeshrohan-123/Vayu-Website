@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vayu-website-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vayu
+      POSTGRES_PASSWORD: vayu_dev_password
+      POSTGRES_DB: vayu
+    ports:
+      - "55432:5432"
+    volumes:
+      - vayu_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vayu -d vayu"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  vayu_pgdata:
